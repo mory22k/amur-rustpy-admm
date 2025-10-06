@@ -4,13 +4,7 @@ import numpy as np
 
 def admm_l1_min(A, b, AT_AATinv_b=None, AT_AATinv_A=None, rho=1.0, max_iter=5000, rtol=1e-4, stol=1e-4, rust=True):
     """
-    Solve the L1-regularized least squares problem using ADMM.
-
-    This function solves the optimization problem:
-
-        minimize 0.5 * ||Ax - b||_2^2 + ||x||_1
-    using the Alternating Direction Method of Multipliers (ADMM).
-    The implementation leverages precomputed matrices to enhance performance.
+    Solve the L1-norm minimization problem using the ADMM algorithm.
     """
 
     if AT_AATinv_b is None or AT_AATinv_A is None:
