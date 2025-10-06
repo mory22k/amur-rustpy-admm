@@ -1,0 +1,32 @@
+[project]
+name = "amur"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "mory22k", email = "mory22k@dc.tohoku.ac.jp" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.10.6",
+    "numpy>=2.3.3",
+]
+
+[tool.maturin]
+module-name = "amur._core"
+python-packages = ["amur"]
+python-source = "src"
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "src/**/*.rs" }, { file = "Cargo.toml" }, { file = "Cargo.lock" }]
+
+[build-system]
+requires = ["maturin>=1.0,<2.0"]
+build-backend = "maturin"
+
+[dependency-groups]
+dev = [
+    "commitizen>=4.9.1",
+    "jupyter>=1.1.1",
+    "maturin>=1.9.5",
+]
