@@ -1,5 +1,5 @@
 use ndarray::linalg::general_mat_vec_mul;
-use ndarray::{Array1, Array2, Zip};
+use ndarray::{Array1, Zip};
 use numpy::{PyArray1, PyReadonlyArray1, PyReadonlyArray2};
 use pyo3::prelude::*;
 
@@ -7,21 +7,16 @@ use pyo3::prelude::*;
 fn admm_l1_min(
     py: Python<'_>,
     at_aatinv_b: PyReadonlyArray1<'_, f64>,
-    at_aatinv_a: PyReadonlyArray2<'_, f64>,
+    in_minus_at_aatinv_a: PyReadonlyArray2<'_, f64>,
     rho: f64,
     max_iter: usize,
     rtol: f64,
     stol: f64,
 ) -> PyResult<Py<PyArray1<f64>>> {
     let y = at_aatinv_b.as_array();
-    let a = at_aatinv_a.as_array();
+    let i_minus_a = in_minus_at_aatinv_a.as_array();
 
     let n = y.len();
-    if a.shape() != [n, n] {
-        return Err(PyErr::new::<pyo3::exceptions::PyValueError, _>(
-            "AT_AATinv_A must be a square matrix with size matching AT_AATinv_b length.",
-        ));
-    }
 
     let mut z = Array1::<f64>::zeros(n);
     let mut u = Array1::<f64>::zeros(n);
@@ -31,10 +26,6 @@ fn admm_l1_min(
     let inv_rho = 1.0 / rho;
     let rtol_sq = rtol * rtol;
     let stol_sq = stol * stol;
-
-    // Precompute (I - A) to avoid repeated work each iteration.
-    let mut i_minus_a = Array2::<f64>::eye(n);
-    i_minus_a -= &a;
 
     for _ in 0..max_iter {
         // Precompute z - u once per iteration.

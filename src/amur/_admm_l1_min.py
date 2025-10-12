@@ -14,7 +14,11 @@ def admm_l1_min(A, b, AT_AATinv_b=None, AT_AATinv_A=None, rho=1.0, max_iter=5000
     if AT_AATinv_A is None:
         AT_AATinv_A = A.T @ AATinv @ A
 
+    N = AT_AATinv_b.shape[0]
+    IN = np.eye(N)
+    IN_minus_AT_AATinv_A = IN - AT_AATinv_A
+
     if rust:
-        return admm_l1_min_rust(AT_AATinv_b, AT_AATinv_A, rho, max_iter, rtol, stol)
+        return admm_l1_min_rust(AT_AATinv_b, IN_minus_AT_AATinv_A, rho, max_iter, rtol, stol)
     else:
-        return admm_l1_min_py(AT_AATinv_b, AT_AATinv_A, rho, max_iter, rtol, stol)
+        return admm_l1_min_py(AT_AATinv_b, IN_minus_AT_AATinv_A, rho, max_iter, rtol, stol)
