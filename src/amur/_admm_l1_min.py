@@ -1,8 +1,19 @@
 from amur._core_py import admm_l1_min as admm_l1_min_py
-from amur._core import admm_l1_min as admm_l1_min_rust
+from amur._core_rust import admm_l1_min as admm_l1_min_rust
 import numpy as np
 
-def admm_l1_min(A, b, AT_AATinv_b=None, AT_AATinv_A=None, rho=1.0, max_iter=5000, rtol=1e-4, stol=1e-4, rust=True):
+
+def admm_l1_min(
+    A,
+    b,
+    AT_AATinv_b=None,
+    AT_AATinv_A=None,
+    rho=1.0,
+    max_iter=5000,
+    eps_abs=1e-4,
+    eps_rel=1e-3,
+    rust=True,
+):
     """
     Solve the L1-norm minimization problem using the ADMM algorithm.
     """
@@ -19,6 +30,20 @@ def admm_l1_min(A, b, AT_AATinv_b=None, AT_AATinv_A=None, rho=1.0, max_iter=5000
     IN_minus_AT_AATinv_A = IN - AT_AATinv_A
 
     if rust:
-        return admm_l1_min_rust(AT_AATinv_b, IN_minus_AT_AATinv_A, rho, max_iter, rtol, stol)
+        return admm_l1_min_rust(
+            AT_AATinv_b,
+            IN_minus_AT_AATinv_A,
+            rho,
+            max_iter,
+            eps_abs,
+            eps_rel,
+        )
     else:
-        return admm_l1_min_py(AT_AATinv_b, IN_minus_AT_AATinv_A, rho, max_iter, rtol, stol)
+        return admm_l1_min_py(
+            AT_AATinv_b,
+            IN_minus_AT_AATinv_A,
+            rho,
+            max_iter,
+            eps_abs,
+            eps_rel,
+        )

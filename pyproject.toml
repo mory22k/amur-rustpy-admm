@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [tool.maturin]
-module-name = "amur._core"
+module-name = "amur._core_rust"
 python-packages = ["amur"]
 python-source = "src"
 

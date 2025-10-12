@@ -6,6 +6,6 @@ def admm_l1_min(
     IN_minus_AT_AATinv_A: npt.NDArray[np.float64],
     rho: float,
     max_iter: int,
-    rtol: float,
-    stol: float,
+    eps_abs: float,
+    eps_rel: float,
 ) -> npt.NDArray[np.float64]: ...
