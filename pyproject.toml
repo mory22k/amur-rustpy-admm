@@ -8,7 +8,6 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
-    "matplotlib>=3.10.6",
     "numpy>=2.3.3",
 ]
 
@@ -28,6 +27,7 @@ build-backend = "maturin"
 dev = [
     "commitizen>=4.9.1",
     "jupyter>=1.1.1",
+    "matplotlib>=3.10.7",
     "maturin>=1.9.5",
     "pytest>=8.4.2",
 ]
