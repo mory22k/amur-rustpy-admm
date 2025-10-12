@@ -30,6 +30,7 @@ mise install
 Build the package:
 ```bash
 uv sync
+uv run maturin develop --release
 ```
 
 Enjoy!
